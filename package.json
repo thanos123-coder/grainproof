@@ -1,0 +1,19 @@
+{
+  "name": "grainproof",
+  "version": "0.2.0",
+  "description": "Diagnose totals that match globally while individual groups disagree at several levels.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "grainproof": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

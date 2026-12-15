@@ -1,0 +1,32 @@
+{
+  "name": "Grainproof",
+  "slug": "grainproof",
+  "job": "Diagnose totals that match globally while individual groups disagree at several levels.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "A data lead sees matching country totals but the north has 8 too many and the south 8 too few. The work is to find where errors cancel before signing off a transfer.",
+  "tables": {
+    "balances": "path is a slash-separated list of nonempty group labels from broadest to finest, before and after are additive measures on each leaf row."
+  },
+  "method": "Expand each leaf into all prefixes including the root. Accumulate signed change and sum of absolute leaf changes. Half the difference between gross and absolute net identifies offset volume. Subtract direct child offsets to isolate cancellation introduced at that level.",
+  "handoff": "Inspect group balances and cancellation sites. Start with the highest new offset, inspect the children, then repeat after correcting a group key.",
+  "limits": "Inputs must represent disjoint detail rows. Mixing exported subtotals with detail counts them twice. Offsets suggest where to investigate and do not prove a transfer.",
+  "checks": "Opposite changes of 8 cancel 8 at the parent. Two positive changes cancel nothing. Nested offsets appear once as new volume.",
+  "pilot": "Compare detection of hidden allocation errors with the current grand-total reconciliation.",
+  "review": {
+    "change": "A row reconciliation now separates each signed change into its paired and residual amounts.",
+    "guide": "Use reconciliation to verify that paired and remainder add back to each original change, including repeated paths.",
+    "test": "A gain of 0.4 against losses of 0.1 and 0.2 leaves precisely 0.1 on the gain line.",
+    "limit": "A negative paired value indicates a loss. Pairings are illustrative and can change with input order."
+  },
+  "upgrade": {
+    "table": "pairs",
+    "title": "Trace offsets to individual rows",
+    "guide": "Follow gainRow and lossRow back to the one-based input lines. Each amount is matched inside its narrowest common group. Open unmatched for the residual after all offsets.",
+    "example": "At East the loss in row 2 cancels 8 of the gain in row 1. A further loss of 2 in West stays unmatched.",
+    "change": "Added constructive line pairing with exact decimal cancellation and a residual work list.",
+    "limit": "Pairings illustrate a possible explanation. They cannot establish where money or records actually moved."
+  },
+  "tip": "Read new offset to locate where gains and losses first cancel. Summing total offsets across parent and child groups counts the same discrepancy twice."
+}

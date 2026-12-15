@@ -1,0 +1,39 @@
+{
+  "title": "South changes reporting region",
+  "note": "Move South from East to Central. The opposing changes of 8 now cancel at the overall total instead of within East.",
+  "input": {
+    "balances": [
+      {
+        "path": "East/North",
+        "before": 12,
+        "after": 20
+      },
+      {
+        "path": "Central/South",
+        "before": 18,
+        "after": 10
+      },
+      {
+        "path": "West",
+        "before": 5,
+        "after": 5
+      }
+    ]
+  },
+  "table": "sites",
+  "expected": [
+    {
+      "path": "(total)",
+      "level": 0,
+      "before": 35,
+      "after": 35,
+      "gains": 8,
+      "losses": 8,
+      "gross": 16,
+      "childOffset": 0,
+      "net": 0,
+      "offset": 8,
+      "newOffset": 8
+    }
+  ]
+}

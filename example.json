@@ -1,0 +1,19 @@
+{
+  "balances": [
+    {
+      "path": "East/North",
+      "before": 12,
+      "after": 20
+    },
+    {
+      "path": "East/South",
+      "before": 18,
+      "after": 10
+    },
+    {
+      "path": "West",
+      "before": 5,
+      "after": 5
+    }
+  ]
+}
